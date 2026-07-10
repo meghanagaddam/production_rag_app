@@ -32,3 +32,6 @@ class RAGResponse(BaseModel):
     sources: list[RetrievedChunk] = Field(default_factory=list)
 
     metrics: GenerationMetrics
+
+    abstained: bool = False
+    relevance_reason: str | None = None

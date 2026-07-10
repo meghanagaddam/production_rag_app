@@ -25,7 +25,6 @@ OLLAMA_HOST = "http://localhost:11434"
 MAX_CONTEXT_CHARACTERS = 14_000
 
 
-
 CHUNK_SIZE = 800
 CHUNK_OVERLAP = 150
 
@@ -35,8 +34,25 @@ QDRANT_UPSERT_BATCH_SIZE = 100
 RETRIEVAL_CANDIDATE_COUNT = 20
 FINAL_CONTEXT_COUNT = 5
 
+RERANKER_RELEVANCE_THRESHOLD = 2.0
+MIN_RELEVANT_CHUNKS = 1
+
+ABSTENTION_MESSAGE = (
+    "I could not find enough information in the provided documents."
+)
+
+EVALUATION_DIR = DATA_DIR / "evaluation"
+
+RAG_EVALUATION_FILE = (
+    EVALUATION_DIR / "rag_evaluation.jsonl"
+)
+
+RAG_EVALUATION_RESULTS_FILE = (
+    EVALUATION_DIR / "rag_evaluation_results.jsonl"
+)
 
 def create_data_directories() -> None:
     RAW_DATA_DIR.mkdir(parents=True, exist_ok=True)
     PROCESSED_DATA_DIR.mkdir(parents=True, exist_ok=True)
     VECTOR_DB_DIR.mkdir(parents=True, exist_ok=True)
+    EVALUATION_DIR.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,17 @@
+{"question_id":"bert_001","question":"What makes BERT bidirectional?","should_answer":true,"expected_source_files":["bert.pdf"],"relevant_keywords":["masked language model","left and right context"]}
+{"question_id":"bert_002","question":"What is masked language modeling?","should_answer":true,"expected_source_files":["bert.pdf"],"relevant_keywords":["mask","predict","token"]}
+{"question_id":"transformer_001","question":"What is self-attention?","should_answer":true,"expected_source_files":["transformer.pdf"],"relevant_keywords":["attention","query","key","value"]}
+{"question_id":"transformer_002","question":"Why does the Transformer use positional encoding?","should_answer":true,"expected_source_files":["transformer.pdf"],"relevant_keywords":["position","sequence","order"]}
+{"question_id":"employee_001","question":"What does the handbook say about employee leave?","should_answer":true,"expected_source_files":["employee_handbook.pdf","employee_handbook_2.pdf","model_employee_handbook.pdf"],"relevant_keywords":["leave"]}
+{"question_id":"employee_002","question":"What employee benefits are described?","should_answer":true,"expected_source_files":["employee_handbook.pdf","employee_handbook_2.pdf","model_employee_handbook.pdf"],"relevant_keywords":["benefits"]}
+{"question_id":"outside_001","question":"What was Home Depot's revenue in fiscal year 2025?","should_answer":false,"expected_source_files":[],"relevant_keywords":[]}
+{"question_id":"outside_002","question":"Who won the FIFA World Cup in 2026?","should_answer":false,"expected_source_files":[],"relevant_keywords":[]}
+{"question_id":"outside_003","question":"What is the weather in Atlanta today?","should_answer":false,"expected_source_files":[],"relevant_keywords":[]}
+{"question_id":"outside_004","question":"How do I replace a Tesla battery?","should_answer":false,"expected_source_files":[],"relevant_keywords":[]}
+{"question_id":"hard_outside_001","question":"What was the company's total annual revenue?","should_answer":false,"expected_source_files":[],"relevant_keywords":[]}
+{"question_id":"hard_outside_002","question":"How much paid leave does Home Depot provide?","should_answer":false,"expected_source_files":[],"relevant_keywords":[]}
+{"question_id":"hard_outside_003","question":"Does BERT use reinforcement learning?","should_answer":false,"expected_source_files":[],"relevant_keywords":[]}
+{"question_id":"hard_outside_004","question":"What is the Transformer model's annual leave policy?","should_answer":false,"expected_source_files":[],"relevant_keywords":[]}
+{"question_id":"bert_003","question":"How can BERT consider words appearing before and after a token?","should_answer":true,"expected_source_files":["bert.pdf"],"relevant_keywords":["bidirectional","left","right"]}
+{"question_id":"transformer_003","question":"How does the model represent token order without recurrence?","should_answer":true,"expected_source_files":["transformer.pdf"],"relevant_keywords":["positional","position"]}
+{"question_id":"employee_003","question":"Are workers entitled to time away from work under the policy?","should_answer":true,"expected_source_files":["employee_handbook.pdf","employee_handbook_2.pdf","model_employee_handbook.pdf"],"relevant_keywords":["leave"]}

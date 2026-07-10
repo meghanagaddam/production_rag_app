@@ -16,6 +16,9 @@ from production_rag_app.qdrant_store import QdrantVectorStore
 from production_rag_app.rag_service import RAGService
 from production_rag_app.retrieval_pipeline import RetrievalPipeline
 from production_rag_app.retriever import SemanticRetriever
+from production_rag_app.threshold_relevance_gate import (
+    ThresholdRelevanceGate,
+)
 
 
 console = Console()
@@ -37,25 +40,46 @@ def build_rag_service() -> RAGService:
         reranker=reranker,
     )
 
+    relevance_gate = ThresholdRelevanceGate()
+
     llm = OllamaLLM()
     prompt_builder = RAGPromptBuilder()
 
     return RAGService(
         retrieval_pipeline=retrieval_pipeline,
+        relevance_gate=relevance_gate,
         llm=llm,
         prompt_builder=prompt_builder,
     )
 
 
 def display_answer(response: RAGResponse) -> None:
+    title = (
+        "[bold yellow]Unable to Answer[/bold yellow]"
+        if response.abstained
+        else "[bold cyan]Grounded Answer[/bold cyan]"
+    )
+
+    border_style = (
+        "yellow"
+        if response.abstained
+        else "cyan"
+    )
+
     console.print(
         Panel(
             response.answer,
-            title="[bold cyan]Grounded Answer[/bold cyan]",
-            border_style="cyan",
+            title=title,
+            border_style=border_style,
             expand=False,
         )
     )
+
+    if response.relevance_reason:
+        console.print(
+            f"[dim]Relevance decision: "
+            f"{response.relevance_reason}[/dim]"
+        )
 
 
 def display_sources(response: RAGResponse) -> None:
