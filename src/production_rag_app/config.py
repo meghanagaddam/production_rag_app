@@ -14,11 +14,26 @@ COLLECTION_NAME = "production_rag_app"
 
 EMBEDDING_MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
 
+RERANKER_MODEL_NAME = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+
+LLM_MODEL_NAME = "qwen3:8b"
+LLM_TEMPERATURE = 0.1
+LLM_MAX_OUTPUT_TOKENS = 600
+
+OLLAMA_HOST = "http://localhost:11434"
+
+MAX_CONTEXT_CHARACTERS = 14_000
+
+
+
 CHUNK_SIZE = 800
 CHUNK_OVERLAP = 150
 
 EMBEDDING_BATCH_SIZE = 32
 QDRANT_UPSERT_BATCH_SIZE = 100
+
+RETRIEVAL_CANDIDATE_COUNT = 20
+FINAL_CONTEXT_COUNT = 5
 
 
 def create_data_directories() -> None:
